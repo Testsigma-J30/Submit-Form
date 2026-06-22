@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Form by ID</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Submit Form Using ui-identifier</h2>
+
+    <label>Form ID (ui-identifier):</label>
+    <input type="text" id="uiIdentifier" value="userForm">
+
+    <button onclick="submitForm()">Submit Form</button>
+
+    <div class="message" id="message"></div>
+
+    <hr>
+
+    <form id="userForm" onsubmit="handleSubmit(event)">
+        <h3>Sample Form</h3>
+
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+    </form>
+
+    <script>
+        function submitForm() {
+            const uiIdentifier = document.getElementById('uiIdentifier').value.trim();
+            const form = document.getElementById(uiIdentifier);
+
+            if (!form) {
+                document.getElementById('message').textContent =
+                    `Form with ID '${uiIdentifier}' not found.`;
+                return;
+            }
+
+            form.requestSubmit();
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            document.getElementById('message').textContent =
+                `Form '${event.target.id}' submitted successfully.`;
+        }
+    </script>
+
+</body>
+</html>
